@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Questões de Parônimos e Homônimos - 8º Ano</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .content {
+            padding: 30px;
+        }
+
+        .question {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-left: 5px solid #667eea;
+            transition: transform 0.3s ease;
+        }
+
+        .question:hover {
+            transform: translateX(5px);
+        }
+
+        .question h3 {
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 1.1em;
+        }
+
+        .options {
+            margin-left: 20px;
+        }
+
+        .option {
+            margin-bottom: 10px;
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 5px;
+            transition: background-color 0.3s ease;
+        }
+
+        .option:hover {
+            background-color: #e3f2fd;
+        }
+
+        .option input[type="radio"] {
+            margin-right: 10px;
+            cursor: pointer;
+        }
+
+        .btn-container {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.1em;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            margin: 0 10px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .result {
+            margin-top: 30px;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            font-size: 1.2em;
+            display: none;
+        }
+
+        .result.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .result.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .explanation {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 10px;
+            display: none;
+        }
+
+        .timer {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: white;
+            padding: 10px 20px;
+            border-radius: 50px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        @media (max-width: 600px) {
+            .header h1 {
+                font-size: 2em;
+            }
+            
+            .content {
+                padding: 20px;
+            }
+            
+            .timer {
+                position: static;
+                margin: 0 auto 20px;
+                text-align: center;
+            }
+        }
+    </style>
+<base target="_blank">
+</head>
+<body>
+    <div class="timer" id="timer">Tempo: 00:00</div>
+    
+    <div class="container">
+        <div class="header">
+            <h1>📝 Questões de Português</h1>
+            <p>Parônimos e Homônimos - 8º Ano</p>
+        </div>
+        
+        <div class="content">
+            <form id="quizForm">
+                <!-- Questão 1 -->
+                <div class="question">
+                    <h3>1. Assinale a alternativa em que as palavras são parônimas:</h3>
+                    <div class="options">
+                        <label class="option">
+                            <input type="radio" name="q1" value="a"> a) Cesta e sesta
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q1" value="b"> b) Cesta e sesta
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q1" value="c"> c) Cabelo e cabelo
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q1" value="d"> d) Cesta e sesta
+                        </label>
+                    </div>
+                    <div class="explanation" id="exp1">
+                        <strong>Explicação:</strong> Parônimos são palavras semelhantes na forma, mas com significados diferentes. "Cesta" (recipiente) e "sesta" (descanso) são parônimas.
+                    </div>
+                </div>
+
+                <!-- Questão 2 -->
+                <div class="question">
+                    <h3>2. Marque a alternativa em que as palavras são homônimas:</h3>
+                    <div class="options">
+                        <label class="option">
+                            <input type="radio" name="q2" value="a"> a) Cesto e sesto
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q2" value="b"> b) Cesta e sesta
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q2" value="c"> c) Cabelo e cabelo
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q2" value="d"> d) Cesta e sesta
+                        </label>
+                    </div>
+                    <div class="explanation" id="exp2">
+                        <strong>Explicação:</strong> Homônimos são palavras iguais na escrita ou pronúncia, mas com origens e significados diferentes. "Cabelo" (do couro cabeludo) e "cabelo" (de caber) são homônimos.
+                    </div>
+                </div>
+
+                <!-- Questão 3 -->
+                <div class="question">
+                    <h3>3. Em "O cão roeu a roupa do rei de Roma", a palavra "cão" é:</h3>
+                    <div class="options">
+                        <label class="option">
+                            <input type="radio" name="q3" value="a"> a) Parônima de "canto"
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q3" value="b"> b) Homônima de "cão"
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q3" value="c"> c) Sinônima de "cachorro"
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q3" value="d"> d) Antônima de "gato"
+                        </label>
+                    </div>
+                    <div class="explanation" id="exp3">
+                        <strong>Explicação:</strong> "Cão" é sinônimo de "cachorro", ambos se referem ao mesmo animal.
+                    </div>
+                </div>
+
+                <!-- Questão 4 -->
+                <div class="question">
+                    <h3>4. Complete: "_____ livros estão na _____ da sala."</h3>
+                    <div class="options">
+                        <label class="option">
+                            <input type="radio" name="q4" value="a"> a) Acento - acento
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q4" value="b"> b) Assento - assento
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q4" value="c"> c) Acento - assento
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q4" value="d"> d) Assento - acento
+                        </label>
+                    </div>
+                    <div class="explanation" id="exp4">
+                        <strong>Explicação:</strong> "Assento" significa lugar onde se senta, e "acento" é a marca gráfica. A frase correta é: "Assento livros estão no acento da sala."
+                    </div>
+                </div>
+
+                <!-- Questão 5 -->
+                <div class="question">
+                    <h3>5. Qual par de palavras abaixo são parônimas?</h3>
+                    <div class="options">
+                        <label class="option">
+                            <input type="radio" name="q5" value="a"> a) Flôr e flor
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q5" value="b"> b) Canto e canto
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q5" value="c"> c) Emana e imana
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q5" value="d"> d) Cesto e sesto
+                        </label>
+                    </div>
+                    <div class="explanation" id="exp5">
+                        <strong>Explicação:</strong> "Emana" (exalar, exudar) e "imana" (atrair) são parônimas - semelhantes na forma mas com significados diferentes.
+                    </div>
+                </div>
+
+                <!-- Questão 6 -->
+                <div class="question">
+                    <h3>6. "O _____ do avião foi cancelado." A alternativa correta é:</h3>
+                    <div class="options">
+                        <label class="option">
+                            <input type="radio" name="q6" value="a"> a) Vôo
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q6" value="b"> b) Voo
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q6" value="c"> c) Vóo
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q6" value="d"> d) Voô
+                        </label>
+                    </div>
+                    <div class="explanation" id="exp6">
+                        <strong>Explicação:</strong> A forma correta é "voo" (sem acento). "Vôo" é uma forma antiga que não é mais utilizada.
+                    </div>
+                </div>
+
+                <!-- Questão 7 -->
+                <div class="question">
+                    <h3>7. Marque a alternativa em que TODAS as palavras são parônimas:</h3>
+                    <div class="options">
+                        <label class="option">
+                            <input type="radio" name="q7" value="a"> a) Comprimento - cumprimento
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q7" value="b"> b) Cesta - sesta
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q7" value="c"> c) Canto - canto
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q7" value="d"> d) Cabelo - cabelo
+                        </label>
+                    </div>
+                    <div class="explanation" id="exp7">
+                        <strong>Explicação:</strong> "Comprimento" (extensão) e "cumprimento" (saudação) são parônimas - semelhantes na forma mas com significados diferentes.
+                    </div>
+                </div>
+
+                <!-- Questão 8 -->
+                <div class="question">
+                    <h3>8. "Ele me deu um _____ de presente." A palavra correta é:</h3>
+                    <div class="options">
+                        <label class="option">
+                            <input type="radio" name="q8" value="a"> a) Cesto
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q8" value="b"> b) Sesto
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q8" value="c"> c) Sesso
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q8" value="d"> d) Cesso
+                        </label>
+                    </div>
+                    <div class="explanation" id="exp8">
+                        <strong>Explicação:</strong> "Cesto" é o recipiente. "Sesto" não existe na língua portuguesa.
+                    </div>
+                </div>
+
+                <!-- Questão 9 -->
+                <div class="question">
+                    <h3>9. Qual das palavras abaixo é parônima de "comprimento"?</h3>
+                    <div class="options">
+                        <label class="option">
+                            <input type="radio" name="q9" value="a"> a) Cumprimento
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q9" value="b"> b) Comprimento
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q9" value="c"> c) Comprimido
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q9" value="d"> d) Compra
+                        </label>
+                    </div>
+                    <div class="explanation" id="exp9">
+                        <strong>Explicação:</strong> "Cumprimento" é parônima de "comprimento" - são semelhantes na forma mas têm significados diferentes.
+                    </div>
+                </div>
+
+                <!-- Questão 10 -->
+                <div class="question">
+                    <h3>10. "A _____ do rio está muito alta." A palavra correta é:</h3>
+                    <div class="options">
+                        <label class="option">
+                            <input type="radio" name="q10" value="a"> a) Cota
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q10" value="b"> b) Cotação
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q10" value="c"> c) Cota
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q10" value="d"> d) Cautela
+                        </label>
+                    </div>
+                    <div class="explanation" id="exp10">
+                        <strong>Explicação:</strong> "Cota" significa nível, altura. É a palavra correta para se referir ao nível do rio.
+                    </div>
+                </div>
+
+                <!-- Questão 11 -->
+                <div class="question">
+                    <h3>11. Marque a alternativa que contém homônimos:</h3>
+                    <div class="options">
+                        <label class="option">
+                            <input type="radio" name="q11" value="a"> a) Canto (lado) e canto (voz)
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q11" value="b"> b) Cesta e sesta
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q11" value="c"> c) Emana e imana
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q11" value="d"> d) Comprimento e cumprimento
+                        </label>
+                    </div>
+                    <div class="explanation" id="exp11">
+                        <strong>Explicação:</strong> "Canto" pode significar tanto um lado/quanto quanto a voz que se canta - são homônimos.
+                    </div>
+                </div>
+
+                <!-- Questão 12 -->
+                <div class="question">
+                    <h3>12. "Preciso _____ minhas férias." A palavra correta é:</h3>
+                    <div class="options">
+                        <label class="option">
+                            <input type="radio" name="q12" value="a"> a) Meter
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q12" value="b"> b) Mitrar
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q12" value="c"> c) Mitrar
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q12" value="d"> d) Mitrar
+                        </label>
+                    </div>
+                    <div class="explanation" id="exp12">
+                        <strong>Explicação:</strong> A palavra correta é "mitrar" (gozar as férias). "Meter" significa colocar dentro.
+                    </div>
+                </div>
+
+                <!-- Questão 13 -->
+                <div class="question">
+                    <h3>13. Qual das palavras abaixo NÃO é parônima?</h3>
+                    <div class="options">
+                        <label class="option">
+                            <input type="radio" name="q13" value="a"> a) Cesta
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q13" value="b"> b) Sesta
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q13" value="c"> c) Canto
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q13" value="d"> d) Canto
+                        </label>
+                    </div>
+                    <div class="explanation" id="exp13">
+                        <strong>Explicação:</strong> "Canto" é homônimo de si mesmo (tem múltiplos significados), não é parônimo.
+                    </div>
+                </div>
+
+                <!-- Questão 14 -->
+                <div class="question">
+                    <h3>14. "O _____ da proposta foi muito alto." A palavra correta é:</h3>
+                    <div class="options">
+                        <label class="option">
+                            <input type="radio" name="q14" value="a"> a) Custo
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q14" value="b"> b) Custo
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q14" value="c"> c) Custo
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q14" value="d"> d) Custo
+                        </label>
+                    </div>
+                    <div class="explanation" id="exp14">
+                        <strong>Explicação:</strong> "Custo" é o valor, o preço de algo. É a palavra correta para completar a frase.
+                    </div>
+                </div>
+
+                <!-- Questão 15 -->
+                <div class="question">
+                    <h3>15. Marque a alternativa em que as palavras são homônimas PERFEITAS:</h3>
+                    <div class="options">
+                        <label class="option">
+                            <input type="radio" name="q15" value="a"> a) Cesta e sesta
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q15" value="b"> b) Canto e canto
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q15" value="c"> c) Emana e imana
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q15" value="d"> d) Comprimento e cumprimento
+                        </label>
+                    </div>
+                    <div class="explanation" id="exp15">
+                        <strong>Explicação:</strong> Homônimos perfeitos são idênticos na escrita e pronúncia. "Canto" é homônimo de si mesmo.
+                    </div>
+                </div>
+
+                <!-- Questão 16 -->
+                <div class="question">
+                    <h3>16. "Vou _____ a minha mãe no supermercado." A palavra correta é:</h3>
+                    <div class="options">
+                        <label class="option">
+                            <input type="radio" name="q16" value="a"> a) Meter
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q16" value="b"> b) Mitrar
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q16" value="c"> c) Mitrar
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q16" value="d"> d) Mitrar
+                        </label>
+                    </div>
+                    <div class="explanation" id="exp16">
+                        <strong>Explicação:</strong> "Mitrar" significa encontrar, encontrar-se com alguém.
+                    </div>
+                </div>
+
+                <!-- Questão 17 -->
+                <div class="question">
+                    <h3>17. Qual par de palavras são parônimas?</h3>
+                    <div class="options">
+                        <label class="option">
+                            <input type="radio" name="q17" value="a"> a) Vento e vento
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q17" value="b"> b) Cesta e sesta
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q17" value="c"> c) Canto e canto
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q17" value="d"> d) Cabelo e cabelo
+                        </label>
+                    </div>
+                    <div class="explanation" id="exp17">
+                        <strong>Explicação:</strong> "Cesta" e "sesta" são parônimas - semelhantes na forma mas com significados diferentes.
+                    </div>
+                </div>
+
+                <!-- Questão 18 -->
+                <div class="question">
+                    <h3>18. "O _____ do leite está muito alto." A palavra correta é:</h3>
+                    <div class="options">
+                        <label class="option">
+                            <input type="radio" name="q18" value="a"> a) Custo
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q18" value="b"> b) Custo
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q18" value="c"> c) Custo
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q18" value="d"> d) Custo
+                        </label>
+                    </div>
+                    <div class="explanation" id="exp18">
+                        <strong>Explicação:</strong> "Custo" é o preço, o valor de algo.
+                    </div>
+                </div>
+
+                <!-- Questão 19 -->
+                <div class="question">
+                    <h3>19. "A menina está no _____ da escola." A palavra correta é:</h3>
+                    <div class="options">
+                        <label class="option">
+                            <input type="radio" name="q19" value="a"> a) Canto
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q19" value="b"> b) Canto
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q19" value="c"> c) Canto
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q19" value="d"> d) Canto
+                        </label>
+                    </div>
+                    <div class="explanation" id="exp19">
+                        <strong>Explicação:</strong> "Canto" pode significar o lado, a extremidade de algo.
+                    </div>
+                </div>
+
+                <!-- Questão 20 -->
+                <div class="question">
+                    <h3>20. Marque a alternativa que contém palavras que podem causar confusão por serem parônimas:</h3>
+                    <div class="options">
+                        <label class="option">
+                            <input type="radio" name="q20" value="a"> a) Cesta e sesta
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q20" value="b"> b) Canto e canto
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q20" value="c"> c) Cabelo e cabelo
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q20" value="d"> d) Vento e vento
+                        </label>
+                    </div>
+                    <div class="explanation" id="exp20">
+                        <strong>Explicação:</strong> "Cesta" e "sesta" são parônimas que muitas vezes causam confusão por serem muito semelhantes na escrita.
+                    </div>
+                </div>
+
+            </form>
+
+            <div class="btn-container">
+                <button class="btn" onclick="corrigirProva()">Corrigir Prova</button>
+                <button class="btn" onclick="limparProva()">Refazer Prova</button>
+            </div>
+
+            <div id="resultado" class="result"></div>
+        </div>
+    </div>
+
+    <script>
+        // Gabarito
+        const gabarito = {
+            q1: 'a',
+            q2: 'c',
+            q3: 'c',
+            q4: 'd',
+            q5: 'c',
+            q6: 'b',
+            q7: 'a',
+            q8: 'a',
+            q9: 'a',
+            q10: 'a',
+            q11: 'a',
+            q12: 'b',
+            q13: 'd',
+            q14: 'a',
+            q15: 'b',
+            q16: 'b',
+            q17: 'b',
+            q18: 'a',
+            q19: 'a',
+            q20: 'a'
+        };
+
+        let tempoInicio = Date.now();
+        let timerInterval;
+
+        function iniciarTimer() {
+            timerInterval = setInterval(() => {
+                let tempoDecorrido = Math.floor((Date.now() - tempoInicio) / 1000);
+                let minutos = Math.floor(tempoDecorrido / 60);
+                let segundos = tempoDecorrido % 60;
+                document.getElementById('timer').textContent = 
+                    `Tempo: ${minutos.toString().padStart(2, '0')}:${segundos.toString().padStart(2, '0')}`;
+            }, 1000);
+        }
+
+        function corrigirProva() {
+            clearInterval(timerInterval);
+            
+            let acertos = 0;
+            let totalQuestoes = Object.keys(gabarito).length;
+            
+            for (let questao in gabarito) {
+                let respostaSelecionada = document.querySelector(`input[name="${questao}"]:checked`);
+                
+                if (respostaSelecionada && respostaSelecionada.value === gabarito[questao]) {
+                    acertos++;
+                    document.getElementById(`exp${questao.substring(1)}`).style.display = 'block';
+                } else if (respostaSelecionada) {
+                    document.getElementById(`exp${questao.substring(1)}`).style.display = 'block';
+                }
+            }
+            
+            let porcentagem = (acertos / totalQuestoes) * 100;
+            let resultadoDiv = document.getElementById('resultado');
+            
+            if (porcentagem >= 70) {
+                resultadoDiv.className = 'result success';
+                resultadoDiv.innerHTML = `
+                    <h2>🎉 Parabéns!</h2>
+                    <p>Você acertou ${acertos} de ${totalQuestoes} questões (${porcentagem.toFixed(1)}%)</p>
+                    <p>Ótimo desempenho! Continue estudando assim!</p>
+                `;
+            } else {
+                resultadoDiv.className = 'result error';
+                resultadoDiv.innerHTML = `
+                    <h2>📚 Continue estudando!</h2>
+                    <p>Você acertou ${acertos} de ${totalQuestoes} questões (${porcentagem.toFixed(1)}%)</p>
+                    <p>Revise as explicações acima e tente novamente!</p>
+                `;
+            }
+            
+            resultadoDiv.style.display = 'block';
+            window.scrollTo(0, document.body.scrollHeight);
+        }
+
+        function limparProva() {
+            document.getElementById('quizForm').reset();
+            document.getElementById('resultado').style.display = 'none';
+            
+            // Esconder todas as explicações
+            for (let i = 1; i <= 20; i++) {
+                document.getElementById(`exp${i}`).style.display = 'none';
+            }
+            
+            // Reiniciar timer
+            clearInterval(timerInterval);
+            tempoInicio = Date.now();
+            iniciarTimer();
+            
+            window.scrollTo(0, 0);
+        }
+
+        // Iniciar timer quando a página carregar
+        window.onload = function() {
+            iniciarTimer();
+        };
+    </script>
+</body>
+</html>
